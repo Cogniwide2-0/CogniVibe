@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CogniVibe - Enterprise AI-Powered SDLC Framework</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA; /* Lighter, more neutral background */
+            color: #111827; /* Darker gray for better contrast */
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #a855f7, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(168, 85, 247, 0.3);
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px 0 rgba(168, 85, 247, 0.4);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+        .section-heading {
+            color: #1F2937;
+        }
+        .section-subheading {
+            color: #4B5563;
+        }
+        
+        /* Timeline Enhancements */
+        .timeline-item-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .timeline-card {
+            background-color: #ffffff;
+            border: 1px solid #E5E7EB;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: left;
+            width: 100%;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+        .timeline-card:hover {
+            border-color: #a855f7;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .timeline-card h4 {
+            color: #111827;
+        }
+        .timeline-card ul {
+            color: #4B5563;
+        }
+        .timeline-card.cognivibe {
+            border-top: 4px solid;
+            border-image: linear-gradient(135deg, #a855f7, #f97316) 1;
+            background-color: #F9F7FF;
+        }
+        .timeline-line {
+            position: absolute;
+            top: calc(100% + 1.25rem); /* Position below the card */
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 4rem);
+            height: 2px;
+            background-color: #D1D5DB;
+        }
+        .timeline-dot {
+            position: absolute;
+            top: calc(100% + 1.25rem); /* Position below the card */
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: white;
+            border: 4px solid #D1D5DB;
+            z-index: 1;
+        }
+        .timeline-year {
+            margin-top: 3.5rem; /* Space for dot and line */
+        }
+        .timeline-dot.cognivibe {
+            border-color: #a855f7;
+        }
+        
+        /* VibeStack Tool Card Styles */
+        .card-base {
+            box-shadow: 0 0 0 1px #e5d8ff inset;
+            transition: transform 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .card-base:hover {
+            transform: scale(1.03);
+        }
+        .card-req { background-color: #E0F7FF; box-shadow: 0 0 0 1px #007BFF inset; }
+        .icon-req { color: #00BFFF; }
+        .card-monitor { background-color: #E6FFED; box-shadow: 0 0 0 1px #32CD32 inset; }
+        .icon-monitor { color: #39FF14; }
+        .card-code { background-color: #F3E5FF; box-shadow: 0 0 0 1px #9370DB inset; }
+        .icon-code { color: #8A2BE2; }
+        .card-design { background-color: #FFEFF5; box-shadow: 0 0 0 1px #FF69B4 inset; }
+        .icon-design { color: #FF1493; }
+        .card-ops { background-color: #FFF5E0; box-shadow: 0 0 0 1px #FF4500 inset; }
+        .icon-ops { color: #FF8C00; }
+
+        /* Accordion for FAQ */
+        .accordion-item {
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .accordion-header {
+            cursor: pointer;
+            padding: 1.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #111827;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 1rem;
+            color: #374151;
+        }
+        .accordion-item input:checked ~ .accordion-content {
+            max-height: 500px; /* Adjust as needed */
+            padding-bottom: 1.5rem;
+        }
+        .accordion-item input {
+            display: none;
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-item input:checked ~ .accordion-header .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                     <svg class="h-8 w-auto text-purple-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V8.25a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 8.25v7.5A2.25 2.25 0 006.75 18z" />
+                    </svg>
+                    <h1 class="text-2xl font-bold gradient-text">CogniVibe™</h1>
+                </div>
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-600 hover:text-purple-700 font-medium">Solutions</a>
+                    <a href="#" class="text-gray-600 hover:text-purple-700 font-medium">Resources</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                     <a href="#" class="hidden sm:block text-gray-600 hover:text-purple-700 font-medium">Contact Sales</a>
+                    <a href="#" class="bg-purple-600 text-white font-semibold px-5 py-2 rounded-lg hover:bg-purple-700 cta-button">Request a Demo</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
+            <div class="container mx-auto max-w-7xl text-center">
+                <h2 class="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight">
+                    Build Software at the <br> Speed of <span class="gradient-text">Thought.</span>
+                </h2>
+                <p class="mt-8 text-lg max-w-3xl mx-auto section-subheading">
+                    CogniVibe is the generative AI-native framework that unifies your entire software development lifecycle. Automate workflows, eliminate friction, and ship world-class products faster than ever.
+                </p>
+                <div class="mt-10 flex justify-center items-center gap-x-6">
+                    <a href="#" class="bg-purple-600 text-white font-semibold px-8 py-4 rounded-lg hover:bg-purple-700 cta-button text-lg">
+                        Request a Demo
+                    </a>
+                    <a href="#" class="font-semibold leading-6 text-gray-900 group">
+                        Learn More <span class="group-hover:ml-1 transition-all" aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Evolution of Development Section -->
+        <section class="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+            <div class="container mx-auto max-w-7xl text-center">
+                <h3 class="text-4xl font-bold section-heading">From Rigid Plans to Fluid Creation</h3>
+                <p class="section-subheading max-w-3xl mx-auto mt-4 mb-20">
+                    Software development has evolved. Legacy systems create bottlenecks. CogniVibe leverages AI to create a self-optimizing, continuous delivery pipeline, leaving outdated methods behind.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16 relative">
+                    <div class="absolute top-1/2 left-0 w-full h-0.5 bg-gray-300 hidden lg:block" style="top: calc(100px + 1.5rem);"></div>
+                    
+                    <!-- Waterfall -->
+                    <div class="timeline-item-container">
+                        <div class="timeline-card card-hover">
+                            <h4 class="font-bold text-xl mb-2">Waterfall</h4>
+                            <ul class="text-sm list-disc list-inside space-y-1">
+                                <li>Rigid sequential processes.</li>
+                                <li>Extensive documentation.</li>
+                                <li>Difficult to change.</li>
+                                <li>Slow feedback cycles.</li>
+                            </ul>
+                        </div>
+                        <div class="timeline-dot hidden lg:block"></div>
+                        <p class="timeline-year font-semibold text-gray-500">Est. 1970</p>
+                    </div>
+                    
+                    <!-- Scrum -->
+                    <div class="timeline-item-container">
+                        <div class="timeline-card card-hover">
+                            <h4 class="font-bold text-xl mb-2">Scrum</h4>
+                            <ul class="text-sm list-disc list-inside space-y-1">
+                                <li>Repetitive rituals & ceremonies.</li>
+                                <li>Defined sprint boundaries.</li>
+                                <li>Difficult to scale effectively.</li>
+                                <li>Reactive to change.</li>
+                            </ul>
+                        </div>
+                        <div class="timeline-dot hidden lg:block"></div>
+                        <p class="timeline-year font-semibold text-gray-500">Est. 1993</p>
+                    </div>
+
+                    <!-- SAFe -->
+                    <div class="timeline-item-container">
+                        <div class="timeline-card card-hover">
+                            <h4 class="font-bold text-xl mb-2">SAFe</h4>
+                            <ul class="text-sm list-disc list-inside space-y-1">
+                                <li>Bureaucratic, heavy framework.</li>
+                                <li>Complex implementation.</li>
+                                <li>High organizational overhead.</li>
+                                <li>Slows down decision-making.</li>
+                            </ul>
+                        </div>
+                        <div class="timeline-dot hidden lg:block"></div>
+                        <p class="timeline-year font-semibold text-gray-500">Est. 2011</p>
+                    </div>
+                    
+                    <!-- CogniVibe -->
+                    <div class="timeline-item-container">
+                        <div class="timeline-card cognivibe card-hover">
+                            <h4 class="font-bold text-xl mb-2 gradient-text">CogniVibe™</h4>
+                             <ul class="text-sm list-disc list-inside space-y-1">
+                                <li>GenAI-native methodology.</li>
+                                <li>Continuous delivery & integration.</li>
+                                <li>Zero-friction collaboration.</li>
+                                <li>Self-optimizing workflows.</li>
+                            </ul>
+                        </div>
+                        <div class="timeline-dot cognivibe hidden lg:block"></div>
+                        <p class="timeline-year font-semibold text-purple-600">Est. 2025</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CogniVibe Solutions Section -->
+        <section class="py-24 px-4 sm:px-6 lg:px-8">
+            <div class="container mx-auto max-w-7xl">
+                 <div class="text-center">
+                    <h3 class="text-4xl font-bold section-heading">An End-to-End AI-Native Platform</h3>
+                    <p class="section-subheading max-w-3xl mx-auto mt-4 mb-16">
+                        CogniVibe integrates seamlessly into your workflow with five intelligent solutions, transforming every stage of software development.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- VibeReq -->
+                    <div class="bg-white rounded-xl shadow-sm p-8 card-hover border border-transparent hover:border-purple-300">
+                        <div class="w-16 h-16 rounded-full bg-purple-100 mb-4 flex items-center justify-center">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
+                        </div>
+                        <h4 class="font-semibold text-2xl mb-2">VibeReq™</h4>
+                        <p class="text-gray-600 mb-4">AI synthesizes fragmented inputs into coherent user stories and executable project plans.</p>
+                    </div>
+
+                    <!-- VibeDesign -->
+                    <div class="bg-white rounded-xl shadow-sm p-8 card-hover border border-transparent hover:border-purple-300">
+                        <div class="w-16 h-16 rounded-full bg-purple-100 mb-4 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5M16.5 6L21 3m0 0l-5.25 5.25M21 3v11.25m0-11.25h-11.25" /></svg>
+                        </div>
+                        <h4 class="font-semibold text-2xl mb-2">VibeDesign™</h4>
+                        <p class="text-gray-600 mb-4">Generates UI/UX designs and interactive prototypes from your requirements in seconds.</p>
+                    </div>
+                    
+                    <!-- VibeCode -->
+                    <div class="bg-white rounded-xl shadow-sm p-8 card-hover border border-transparent hover:border-purple-300">
+                        <div class="w-16 h-16 rounded-full bg-purple-100 mb-4 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                        </div>
+                        <h4 class="font-semibold text-2xl mb-2">VibeCode™</h4>
+                        <p class="text-gray-600 mb-4">AI-augmented development that writes, tests, and refactors code with superhuman speed.</p>
+                    </div>
+
+                    <!-- VibeOps -->
+                    <div class="bg-white rounded-xl shadow-sm p-8 card-hover border border-transparent hover:border-purple-300 lg:col-start-1 lg:col-end-2 md:col-start-auto md:col-end-auto">
+                        <div class="w-16 h-16 rounded-full bg-purple-100 mb-4 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10m16-5H4" /></svg>
+                        </div>
+                        <h4 class="font-semibold text-2xl mb-2">VibeOps™</h4>
+                        <p class="text-gray-600 mb-4">Automates deployment, monitoring, and scaling with zero downtime and minimal human intervention.</p>
+                    </div>
+                    
+                    <!-- VibeMonitor -->
+                    <div class="bg-white rounded-xl shadow-sm p-8 card-hover border border-transparent hover:border-purple-300 lg:col-start-2 lg:col-end-3 md:col-start-auto md:col-end-auto">
+                        <div class="w-16 h-16 rounded-full bg-purple-100 mb-4 flex items-center justify-center">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                        </div>
+                        <h4 class="font-semibold text-2xl mb-2">VibeMonitor™</h4>
+                        <p class="text-gray-600 mb-4">Proactively anticipates system issues and security vulnerabilities before they impact users.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- VibeStack Tools Section -->
+        <section class="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+            <div class="container mx-auto max-w-7xl text-center">
+                <h3 class="text-4xl font-bold section-heading">VibeStack™ Tools</h3>
+                <p class="section-subheading max-w-3xl mx-auto mt-4 mb-8">
+                    Our curated ecosystem of AI-native tools and integrations for each phase of the CogniVibe™ framework.
+                </p>
+
+                <!-- Color Legend -->
+                <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-600 mb-12">
+                    <span class="flex items-center"><span class="w-3 h-3 rounded-full mr-2" style="background-color: #00BFFF;"></span> VibeReq™</span>
+                    <span class="flex items-center"><span class="w-3 h-3 rounded-full mr-2" style="background-color: #FF1493;"></span> VibeDesign™</span>
+                    <span class="flex items-center"><span class="w-3 h-3 rounded-full mr-2" style="background-color: #8A2BE2;"></span> VibeCode™</span>
+                    <span class="flex items-center"><span class="w-3 h-3 rounded-full mr-2" style="background-color: #FF8C00;"></span> VibeOps™</span>
+                    <span class="flex items-center"><span class="w-3 h-3 rounded-full mr-2" style="background-color: #39FF14;"></span> VibeMonitor™</span>
+                </div>
+
+                <!-- Tools Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <!-- VibeReq Tools -->
+                    <div class="card-base card-req rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-req w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                        <p class="font-semibold text-lg">JIRA</p>
+                    </div>
+                    <div class="card-base card-req rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-req w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><rect x="7" y="7" width="4" height="4"></rect><rect x="13" y="7" width="4" height="4"></rect><rect x="7" y="13" width="4" height="4"></rect><rect x="13" y="13" width="4" height="4"></rect></svg>
+                        <p class="font-semibold text-lg">Trello</p>
+                    </div>
+                    <div class="card-base card-req rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-req w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V6H6.5A2.5 2.5 0 0 0 4 8.5v11z"></path><path d="M20 6v14a2 2 0 0 1-2 2H6.5a2.5 2.5 0 0 1-2.5-2.5V8.5A2.5 2.5 0 0 1 6.5 6H20z"></path></svg>
+                        <p class="font-semibold text-lg">Confluence</p>
+                    </div>
+                    <div class="card-base card-req rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                         <svg xmlns="http://www.w3.org/2000/svg" class="icon-req w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                        <p class="font-semibold text-lg">ClickUp</p>
+                    </div>
+
+                    <!-- VibeMonitor Tools -->
+                    <div class="card-base card-monitor rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-monitor w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        <p class="font-semibold text-lg">Datadog</p>
+                    </div>
+                    <div class="card-base card-monitor rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-monitor w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        <p class="font-semibold text-lg">New Relic</p>
+                    </div>
+                    <div class="card-base card-monitor rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-monitor w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                        <p class="font-semibold text-lg">Grafana</p>
+                    </div>
+                    <div class="card-base card-monitor rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-monitor w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        <p class="font-semibold text-lg">PagerDuty</p>
+                    </div>
+
+
+                    <!-- VibeCode Tools -->
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        <p class="font-semibold text-lg">Bolt</p>
+                    </div>
+                     <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        <p class="font-semibold text-lg">Create</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                        <p class="font-semibold text-lg">Cursor</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 2c-.58 0-2.3 2.5-3.69 3.48A9.78 9.78 0 0 0 12 5c-1.39 0-2.74.2-4.01.62C6.3 4.5 4.58 2 4 2c-.01.01-.01.01-.01.01A5.07 5.07 0 0 0 4.09 4.77 5.44 5.44 0 0 0 2 9a6.44 6.44 0 0 0 6.44 7A3.37 3.37 0 0 0 7.4 18.13V22"></path></svg>
+                        <p class="font-semibold text-lg">GitHub Copilot</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+                        <p class="font-semibold text-lg">HeyBoss</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5.64 8.64a6 6 0 0 0 8.49 8.49L20.24 12.24z"></path><line x1="12" y1="12" x2="16" y2="16"></line><line x1="8" y1="8" x2="12" y2="12"></line><line x1="4" y1="4" x2="20" y2="20"></line></svg>
+                        <p class="font-semibold text-lg">Kite</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.68l-1.06-1.07a5.5 5.5 0 0 0-7.78 7.78l1.06 1.07L12 21.23l7.78-7.78 1.06-1.07a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        <p class="font-semibold text-lg">Lovable</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-2z"></path><path d="M17.5 13.5l-3 3M19 15l-3 3M21.5 16.5l-3 3M12 12l-6 6-4 4 4-4 6-6z"></path></svg>
+                        <p class="font-semibold text-lg">Magic</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        <p class="font-semibold text-lg">Replit</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+                        <p class="font-semibold text-lg">Roo</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                        <p class="font-semibold text-lg">Softgen</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+                        <p class="font-semibold text-lg">Tabnine</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <p class="font-semibold text-lg">Tempo</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="12" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="12" cy="6" r="3"></circle><line x1="12" y1="9" x2="12" y2="15"></line><line x1="6" y1="12" x2="18" y2="12"></line></svg>
+                        <p class="font-semibold text-lg">Trickle</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        <p class="font-semibold text-lg">v0</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        <p class="font-semibold text-lg">Windsurf</p>
+                    </div>
+                    <div class="card-base card-code rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-code w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        <p class="font-semibold text-lg">Zed</p>
+                    </div>
+                    
+                    <!-- VibeDesign Tools -->
+                    <div class="card-base card-design rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-design w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                        <p class="font-semibold text-lg">Canva</p>
+                    </div>
+                    <div class="card-base card-design rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-design w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18h4m-2 4h.01M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0z"></path></svg>
+                        <p class="font-semibold text-lg">Creatr</p>
+                    </div>
+                    <div class="card-base card-design rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-design w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8A2.5 2.5 0 0 1 8 5.5h2.5a2.5 2.5 0 0 1 0 5h-2.5A2.5 2.5 0 0 1 5.5 8z"></path><path d="M5.5 16A2.5 2.5 0 0 1 8 13.5h2.5a2.5 2.5 0 0 1 0 5h-2.5A2.5 2.5 0 0 1 5.5 16z"></path><path d="M13.5 16A2.5 2.5 0 0 1 16 13.5h2.5a2.5 2.5 0 0 1 0 5h-2.5A2.5 2.5 0 0 1 13.5 16z"></path><path d="M13.5 8A2.5 2.5 0 0 1 16 5.5h2.5a2.5 2.5 0 0 1 0 5h-2.5A2.5 2.5 0 0 1 13.5 8z"></path><path d="M12.5 8V16A2.5 2.5 0 0 0 15 18.5h2.5a2.5 2.5 0 0 0 0-5h-2.5A2.5 2.5 0 0 0 12.5 8z"></path></svg>
+                        <p class="font-semibold text-lg">Figma</p>
+                    </div>
+                    <div class="card-base card-design rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-design w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                        <p class="font-semibold text-lg">Gamma</p>
+                    </div>
+                    <div class="card-base card-design rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-design w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+                        <p class="font-semibold text-lg">Miro</p>
+                    </div>
+                    <div class="card-base card-design rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-design w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="13" x2="12" y2="19"></line><line x1="9" y1="16" x2="15" y2="16"></line></svg>
+                        <p class="font-semibold text-lg">Prezi</p>
+                    </div>
+                    <div class="card-base card-design rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-design w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                        <p class="font-semibold text-lg">Visme</p>
+                    </div>
+
+                    <!-- VibeOps Tools -->
+                     <div class="card-base card-ops rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-ops w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26a8 8 0 1 0-16.7 13.5M23 10c0-2.8-2.2-5-5-5-1.5 0-2.8.7-3.7 1.8"></path></svg>
+                        <p class="font-semibold text-lg">AWS Amplify</p>
+                    </div>
+                    <div class="card-base card-ops rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-ops w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        <p class="font-semibold text-lg">Cloudflare</p>
+                    </div>
+                    <div class="card-base card-ops rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-ops w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h4m-4 0a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4m-12 0l4-4m-4 4l4-4m-4 4V13"></path></svg>
+                        <p class="font-semibold text-lg">Heroku</p>
+                    </div>
+                    <div class="card-base card-ops rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-ops w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.39 18.39A5 5 0 0 0 18 10h-1.26A8 8 0 1 0 4 18.39"></path></svg>
+                        <p class="font-semibold text-lg">Netlify</p>
+                    </div>
+                     <div class="card-base card-ops rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-ops w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                        <p class="font-semibold text-lg">Supabase</p>
+                    </div>
+                    <div class="card-base card-ops rounded-xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon-ops w-12 h-12 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.86 18.23a2 2 0 0 0 1.74 3.17h16.8a2 2 0 0 0 1.74-3.17L13.71 3.86a2 2 0 0 0-3.42 0z"></path></svg>
+                        <p class="font-semibold text-lg">Vercel</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-24 px-4 sm:px-6 lg:px-8">
+            <div class="container mx-auto max-w-4xl">
+                 <div class="text-center">
+                    <h3 class="text-4xl font-bold section-heading">Frequently Asked Questions</h3>
+                    <p class="section-subheading max-w-3xl mx-auto mt-4 mb-16">
+                        Have questions? We have answers. If you can't find what you're looking for, feel free to contact us.
+                    </p>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div class="accordion-item">
+                        <input type="checkbox" id="faq1" checked>
+                        <label for="faq1" class="accordion-header">
+                            <span>What is CogniVibe?</span>
+                            <svg class="w-6 h-6 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        </label>
+                        <div class="accordion-content">
+                            <p>CogniVibe is a generative AI-native framework designed to revolutionize the software development lifecycle. It automates workflows, enhances collaboration, and accelerates time-to-market by integrating AI into every phase of development, from requirements gathering to deployment and monitoring.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <input type="checkbox" id="faq2">
+                        <label for="faq2" class="accordion-header">
+                            <span>How does CogniVibe differ from Agile or Scrum?</span>
+                            <svg class="w-6 h-6 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        </label>
+                        <div class="accordion-content">
+                             <p>While Agile and Scrum focus on iterative processes and team ceremonies, CogniVibe leverages generative AI to automate many of these manual tasks. It promotes a state of continuous delivery and self-optimizing workflows, reducing the overhead of traditional methodologies and allowing teams to focus on strategic, high-value work.</p>
+                        </div>
+                    </div>
+                     <div class="accordion-item">
+                        <input type="checkbox" id="faq3">
+                        <label for="faq3" class="accordion-header">
+                            <span>What tools does CogniVibe integrate with?</span>
+                            <svg class="w-6 h-6 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        </label>
+                        <div class="accordion-content">
+                            <p>CogniVibe offers a wide range of integrations with popular tools across the SDLC, including JIRA, GitHub, Figma, Datadog, AWS, Vercel, and many more. Our goal is to fit seamlessly into your existing ecosystem, enhancing your current tools with a layer of AI-powered intelligence.</p>
+                        </div>
+                    </div>
+                     <div class="accordion-item">
+                        <input type="checkbox" id="faq4">
+                        <label for="faq4" class="accordion-header">
+                            <span>Is CogniVibe secure for enterprise use?</span>
+                           <svg class="w-6 h-6 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        </label>
+                        <div class="accordion-content">
+                            <p>Absolutely. Security is our top priority. CogniVibe is built with enterprise-grade security features, including data encryption, access controls, and compliance with industry standards. We ensure your code and data are protected at all times.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="py-24 px-4 sm:px-6 lg:px-8">
+             <div class="container mx-auto max-w-5xl text-center">
+                 <div class="bg-white rounded-2xl shadow-lg p-12 border border-gray-200">
+                    <h3 class="text-4xl font-bold section-heading">Ready to Revolutionize Your Workflow?</h3>
+                    <p class="section-subheading max-w-2xl mx-auto mt-4 mb-8">
+                        Join the growing number of enterprises building better software, faster. See CogniVibe in action and discover the future of intelligent development.
+                    </p>
+                    <a href="#" class="bg-purple-600 text-white font-semibold px-8 py-4 rounded-lg hover:bg-purple-700 cta-button text-lg">
+                        Request Your Personalized Demo
+                    </a>
+                 </div>
+             </div>
+        </section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200">
+        <div class="container mx-auto max-w-7xl py-16 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-1">
+                     <div class="flex items-center space-x-2">
+                        <h1 class="text-xl font-bold gradient-text">CogniVibe™</h1>
+                    </div>
+                    <p class="text-gray-500 text-sm mt-4">The future of intelligent development.</p>
+                     <p class="text-gray-400 text-xs mt-6">© 2025 CogniVibe Inc. All rights reserved.</p>
+                </div>
+                <div class="md:col-start-2">
+                    <h4 class="font-semibold text-gray-900">Solutions</h4>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="#" class="text-gray-500 hover:text-purple-700">VibeReq™</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-purple-700">VibeDesign™</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-purple-700">VibeCode™</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-purple-700">VibeOps™</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-purple-700">VibeMonitor™</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 class="font-semibold text-gray-900">Resources</h4>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="#" class="text-gray-500 hover:text-purple-700">Blog</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-purple-700">Documentation</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-purple-700">Case Studies</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-purple-700">Security</a></li>
+                    </ul>
+                </div>
+                 <div>
+                    <h4 class="font-semibold text-gray-900">Legal</h4>
+                    <ul class="mt-4 space-y-3">
+                        <li><a href="#" class="text-gray-500 hover:text-purple-700">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-purple-700">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
